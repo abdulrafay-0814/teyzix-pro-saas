@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Dark mode variant for Tailwind v4 */
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: #dbeafe;
+  --primary-dark: #1e3a5f;
+}
+
+[data-theme="purple"] {
+  --primary-color: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-light: #ede9fe;
+  --primary-dark: #4c1d95;
+}
+
+[data-theme="green"] {
+  --primary-color: #10b981;
+  --primary-hover: #059669;
+  --primary-light: #d1fae5;
+  --primary-dark: #064e3b;
+}
+
+[data-theme="red"] {
+  --primary-color: #ef4444;
+  --primary-hover: #dc2626;
+  --primary-light: #fee2e2;
+  --primary-dark: #7f1d1d;
+}
+
+[data-theme="orange"] {
+  --primary-color: #f97316;
+  --primary-hover: #ea580c;
+  --primary-light: #ffedd5;
+  --primary-dark: #7c2d12;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 1rem;
+  background: #3b82f6;
+  color: white;
+  font-weight: bold;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-high-contrast="true"] {
+  filter: contrast(1.5);
+}
+
+html[data-large-text="true"] {
+  font-size: 118%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Dark mode base styles */
+.dark {
+  color-scheme: dark;
+}

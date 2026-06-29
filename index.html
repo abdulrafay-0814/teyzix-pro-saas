@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TEYZIX Pro - Scale Your Business With Intelligent Tools" />
+    <meta name="theme-color" content="#3b82f6" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>TEYZIX Pro</title>
+    <!-- Dark mode flicker prevention -->
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('teyzix-theme');
+          var color = localStorage.getItem('teyzix-theme-color');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+          if (color) {
+            document.documentElement.setAttribute('data-theme', color);
+          }
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
